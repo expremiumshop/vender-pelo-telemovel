@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz — Vender Pelo Telemóvel</title>
+<meta name="theme-color" content="#0b7a4b">
+<link rel="stylesheet" href="../style.css">
+<style>body{padding-bottom:24px} .bar{display:none}</style>
+</head>
+<body>
+<div class="quiz-head">
+  <h1>Vender Pelo Telemóvel</h1>
+  <p class="small">Responda a 4 perguntas rápidas e veja o caminho recomendado para o seu negócio.</p>
+</div>
+
+<main>
+  <div id="quizCard" class="card">
+    <div class="progress"><i id="prog"></i></div>
+    <p class="small" id="step">Pergunta 1 de 4</p>
+    <h2 id="qTitle"></h2>
+    <div id="opts"></div>
+    <button class="btn hidden" id="finish" type="button">Ver o meu resultado</button>
+  </div>
+
+  <div id="result" class="card result hidden"></div>
+</main>
+
+<script>
+(function(){
+  var WA_A="https://wa.me/258855932991?text=Quero%20o%20curso%20Vender%20Pelo%20Telem%C3%B3vel";
+  var WA_B="https://wa.me/258855932991?text=Quero%20ajuda%20para%20come%C3%A7ar%20com%20o%20curso%20Vender%20Pelo%20Telem%C3%B3vel";
+
+  var QS=[
+    {t:"Que tipo de negócio tem?",o:[
+      ["A","Pastelaria, restaurante ou venda de comida"],
+      ["B","Salão, barbearia ou beleza"],
+      ["C","Loja, serviço ou outro pequeno negócio"]]},
+    {t:"Como vende hoje aos clientes?",o:[
+      ["A","Principalmente pelo WhatsApp"],
+      ["B","Principalmente pelo Facebook ou Instagram"],
+      ["C","Vendo na loja/bairro e quase não uso redes sociais"]]},
+    {t:"Qual é a sua maior dificuldade?",o:[
+      ["A","Publico, mas quase ninguém reage nem compra"],
+      ["B","Não sei o que publicar nem quando publicar"],
+      ["C","Não tenho tempo nem sei por onde começar"]]},
+    {t:"Quanto tempo pode dedicar por dia?",o:[
+      ["A","Cerca de 1 hora por dia"],
+      ["B","15 a 30 minutos por dia"],
+      ["C","Só ao fim de semana"]]}
+  ];
+
+  var answers=[], step=0;
+
+  var BASE="https://abacus.jasoncameron.dev/hit/venderpelo_telemovel_gildo/";
+  function send(type){try{var i=new Image();i.src=BASE+"quiz_"+type+"?t="+Date.now();}catch(e){}}
+  send("view");
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("a[data-wa]")){send("click");}
+  },true);
+
+  var card=document.getElementById("quizCard");
+  var qTitle=document.getElementById("qTitle");
+  var opts=document.getElementById("opts");
+  var stepEl=document.getElementById("step");
+  var prog=document.getElementById("prog");
+  var finish=document.getElementById("finish");
+
+  function render(){
+    var q=QS[step];
+    stepEl.textContent="Pergunta "+(step+1)+" de "+QS.length;
+    prog.style.width=Math.round(((step+1)/QS.length)*100)+"%";
+    qTitle.textContent=q.t;
+    opts.innerHTML="";
+    finish.classList.add("hidden");
+    q.o.forEach(function(o){
+      var b=document.createElement("button");
+      b.type="button"; b.className="opt";
+      b.textContent=o[0]+") "+o[1];
+      b.onclick=function(){
+        answers[step]=o[0];
+        b.classList.add("sel");
+        if(step<QS.length-1){step++;setTimeout(render,120);}
+        else{finish.classList.remove("hidden");}
+      };
+      opts.appendChild(b);
+    });
+  }
+
+  finish.onclick=function(){
+    var ab=0,c=0;
+    answers.forEach(function(a){if(a==="C"){c++;}else{ab++;}});
+    var path=(c>=2)?"B":"A";
+    if(path==="A"){showA();}else{showB();}
+  };
+
+  var res=document.getElementById("result");
+  function show(html){
+    card.classList.add("hidden");
+    res.classList.remove("hidden");
+    res.innerHTML=html;
+    res.scrollIntoView({block:"start"});
+  }
+
+  function showA(){
+    show(
+      '<p class="small">Caminho A — venda directa</p>'+
+      '<h2>O seu negócio está pronto para vender pelo telemóvel</h2>'+
+      '<p>"Pelas suas respostas, já tem uma base nas redes e quer resultados melhores. O curso <strong>Vender Pelo Telemóvel</strong> dá-lhe um plano simples: definir metas, conhecer o seu público, publicar melhor e levar os clientes ao WhatsApp."</p>'+
+      '<ul>'+
+      '<li>Plano de 7 passos para aplicar esta semana.</li>'+
+      '<li>2 workbooks para preencher.</li>'+
+      '<li>Ferramentas grátis para telemóvel.</li>'+
+      '</ul>'+
+      '<p>"Comece agora por <strong>197 MT</strong> (lançamento; depois 297 MT). Pague por M-Pesa ou e-Mola e chame no WhatsApp <strong>85 593 2991</strong>."</p>'+
+      '<a class="btn" data-wa="quiz" href="'+WA_A+'">Quero começar agora — 197 MT</a>'+
+      '<a class="btn-link" data-wa="quiz" href="'+WA_A+'">Falar no WhatsApp</a>'+
+      '<p class="small" style="text-align:center">Sem garantias de resultado.</p>'
+    );
+  }
+
+  function showB(){
+    show(
+      '<p class="small">Caminho B — venda com ajuda</p>'+
+      '<h2>Vamos começar pelo seu caso</h2>'+
+      '<p>"Pelas suas respostas, o melhor é começar com calma e com apoio. O curso <strong>Vender Pelo Telemóvel</strong> foi feito para quem tem pouco tempo: pode estudar aos poucos e aplicar uma coisa de cada vez. Fale connosco no WhatsApp e dizemos por onde começar."</p>'+
+      '<ul>'+
+      '<li>Uma conversa rápida pelo WhatsApp para perceber o negócio.</li>'+
+      '<li>O curso completo por <strong>197 MT</strong> (lançamento; depois 297 MT).</li>'+
+      '<li>Pagamento por M-Pesa ou e-Mola.</li>'+
+      '</ul>'+
+      '<p>"Chame no WhatsApp <strong>85 593 2991</strong> e diga: \'Quero ajuda para começar\'. Respondemos e indicamos o primeiro passo."</p>'+
+      '<a class="btn" data-wa="quiz" href="'+WA_B+'">Falar no WhatsApp</a>'+
+      '<p class="small" style="text-align:center">Sem garantias de resultado.</p>'
+    );
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
