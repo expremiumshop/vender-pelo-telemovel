@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contador — Vender Pelo Telemóvel</title>
+<link rel="stylesheet" href="../style.css">
+<style>body{padding-bottom:24px} .bar{display:none} .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)} .row:last-child{border-bottom:0}</style>
+</head>
+<body>
+<div class="quiz-head">
+  <h1>Contador</h1>
+  <p class="small">Visitas e cliques no botão de WhatsApp, por página.</p>
+</div>
+<main>
+  <div class="card" id="out"><p class="small">A carregar…</p></div>
+</main>
+<script>
+(function(){
+  var NS="venderpelo_telemovel_gildo";
+  var BASE="https://abacus.jasoncameron.dev/get/"+NS+"/";
+  var KEYS=[["Página /","home"],["Página /quiz","quiz"]];
+  function get(k){return fetch(BASE+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(d){return Number(d.value)||0;}).catch(function(){return null;});}
+  Promise.all([
+    get("home_view"),get("home_click"),get("quiz_view"),get("quiz_click")
+  ]).then(function(v){
+    var out=document.getElementById("out");
+    var html="";
+    [[KEYS[0],v[0],v[1]],[KEYS[1],v[2],v[3]]].forEach(function(r){
+      html+='<h2>'+r[0][0]+'</h2>'+
+      '<div class="row"><span>Visitas</span><strong>'+(r[1]===null?"—":r[1])+'</strong></div>'+
+      '<div class="row"><span>Cliques no WhatsApp</span><strong>'+(r[2]===null?"—":r[2])+'</strong></div>';
+    });
+    out.innerHTML=html;
+  });
+})();
+</script>
+</body>
+</html>
